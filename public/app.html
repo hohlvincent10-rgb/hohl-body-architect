@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hohl Body Architect – Mon programme</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <div class="logo"><span>Hohl</span> Body Architect</div>
+          <div class="tagline" id="welcome-text" data-i18n="tagline_app">
+            Ton architecte de physique personnel.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select
+            id="lang-select"
+            style="
+              background:transparent;
+              border:1px solid #4b5563;
+              border-radius:999px;
+              padding:4px 10px;
+              color:#e5e7eb;
+              font-size:0.8rem;"
+          >
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+          </select>
+
+          <button
+            id="logout-btn"
+            class="btn btn-secondary"
+            style="width:auto; padding:6px 12px;"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+
+      <h1 data-i18n="app_main_title">Questionnaire &amp; programme</h1>
+      <p class="subtitle" data-i18n="app_subtitle">
+        Remplis les informations ci-dessous. L’algorithme génère un programme d’entraînement +
+        recommandations. Ceci n’est pas un avis médical.
+      </p>
+
+      <div class="card-grid">
+        <!-- Profil + questionnaire -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="profile_title">Ton profil</h2>
+          <form id="profile-form">
+            <div class="form-group">
+              <label for="age" data-i18n="age_label">Âge</label>
+              <input type="number" id="age" min="10" max="90" required />
+            </div>
+
+            <div class="form-group">
+              <label for="height" data-i18n="height_label">Taille (cm)</label>
+              <input type="number" id="height" min="120" max="220" required />
+            </div>
+
+            <div class="form-group">
+              <label for="weight" data-i18n="weight_label">Poids (kg)</label>
+              <input type="number" id="weight" min="30" max="200" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sex" data-i18n="sex_label">Sexe</label>
+              <select id="sex" required>
+                <option value="male">Homme</option>
+                <option value="female">Femme</option>
+                <option value="other">Autre / Ne pas préciser</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="level" data-i18n="level_label">Niveau</label>
+              <select id="level" required>
+                <option value="debutant">Débutant</option>
+                <option value="intermediaire">Intermédiaire</option>
+                <option value="avance">Avancé</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goal" data-i18n="goal_label">Objectif principal</label>
+              <select id="goal" required>
+                <option value="prise_masse">Prise de muscle</option>
+                <option value="perte_gras">Perte de gras</option>
+                <option value="recomp">Recomposition (muscle + gras)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="days" data-i18n="days_label">Jours d’entraînement / semaine</label>
+              <input type="number" id="days" min="2" max="6" required />
+            </div>
+
+            <div class="form-group">
+              <label for="duration" data-i18n="duration_label">Durée du programme (semaines)</label>
+              <input type="number" id="duration" min="4" max="24" value="8" required />
+            </div>
+
+            <div class="form-group">
+              <label for="daily-time" data-i18n="daily_time_label">
+                Temps d’entraînement par séance (minutes)
+              </label>
+              <input type="number" id="daily-time" min="20" max="180" value="45" />
+            </div>
+
+            <div class="form-group">
+              <label for="environment" data-i18n="environment_label">
+                Lieu principal d’entraînement
+              </label>
+              <select id="environment">
+                <option value="home" data-i18n="environment_home">Chambre / maison</option>
+                <option value="gym" data-i18n="environment_gym">Salle de sport</option>
+                <option value="outdoor" data-i18n="environment_outdoor">Extérieur</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="budget" data-i18n="budget_label">Niveau de budget nourriture</label>
+              <select id="budget">
+                <option value="low" data-i18n="budget_low">Petit budget</option>
+                <option value="medium" data-i18n="budget_medium">Budget moyen</option>
+                <option value="high" data-i18n="budget_high">Budget confortable</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="equipment_label">Matériel disponible</label>
+              <div
+                style="font-size:0.8rem; color:#9ca3af; margin-bottom:4px;"
+                data-i18n="equipment_hint"
+              >
+                Coche ce que tu as chez toi.
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.8rem;">
+                <label>
+                  <input type="checkbox" value="haltères" class="equip-checkbox" />
+                  <span data-i18n="equip_dumbbells">Haltères</span>
+                </label>
+                <label>
+                  <input type="checkbox" value="élastiques" class="equip-checkbox" />
+                  <span data-i18n="equip_bands">Élastiques</span>
+                </label>
+                <label>
+                  <input type="checkbox" value="poids_du_corps" class="equip-checkbox" />
+                  <span data-i18n="equip_bodyweight">Poids du corps</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="already_sport_label">Pratiques-tu déjà un sport ?</label>
+              <select id="already-sport">
+                <option value="no" data-i18n="already_sport_no">Non</option>
+                <option value="yes" data-i18n="already_sport_yes">Oui</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sport-type" data-i18n="sport_type_label">
+                Quel sport pratiques-tu ?
+              </label>
+              <input type="text" id="sport-type" placeholder="Foot, basket, natation, combat..." />
+            </div>
+
+            <div class="form-group">
+              <label for="preferred-muscle" data-i18n="preferred_muscle_label">
+                Zone que tu veux prioriser
+              </label>
+              <select id="preferred-muscle">
+                <option value="none" data-i18n="preferred_muscle_none">Global / équilibré</option>
+                <option value="pecs" data-i18n="preferred_muscle_pecs">Pecs / haut du torse</option>
+                <option value="bras" data-i18n="preferred_muscle_arms">
+                  Bras (biceps / triceps)
+                </option>
+                <option value="jambes" data-i18n="preferred_muscle_legs">
+                  Jambes / fessiers
+                </option>
+                <option value="abdos" data-i18n="preferred_muscle_abs">Abdos / gainage</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="physique-model" data-i18n="physique_model_label">
+                Modèle physique (acteur, sportif, anime...)
+              </label>
+              <input
+                type="text"
+                id="physique-model"
+                placeholder="Ex : Zac Efron, Goku, Cristiano Ronaldo..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="goal-description" data-i18n="goal_description_label">
+                Explique en quelques mots ton objectif physique
+              </label>
+              <textarea id="goal-description" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="generate_button">
+              Générer / mettre à jour mon programme
+            </button>
+            <div id="profile-message" class="alert"></div>
+          </form>
+        </div>
+
+        <!-- Programme -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="program_title">Ton programme personnalisé</h2>
+
+          <h3 class="section-title small" data-i18n="program_section_overview">
+            Résumé du programme
+          </h3>
+          <div id="program-meta" class="meta-line"></div>
+          <div id="program-calories" class="meta-line"></div>
+          <div id="program-bmi" class="meta-line"></div>
+
+          <h3 class="section-title small" data-i18n="program_section_training" style="margin-top:8px;">
+            Détail des séances
+          </h3>
+          <div class="program-section" id="program-training"></div>
+
+          <h3 class="section-title small" data-i18n="program_section_nutrition" style="margin-top:8px;">
+            Nutrition recommandée
+          </h3>
+          <div id="program-nutrition" style="font-size:0.85rem; color:#e5e7eb;"></div>
+
+          <h3 class="section-title small" data-i18n="lifestyle_title" style="margin-top:8px;">
+            Style de vie
+          </h3>
+          <div id="program-lifestyle" style="font-size:0.85rem; color:#e5e7eb;"></div>
+
+          <h3 class="section-title small" data-i18n="program_section_goal" style="margin-top:8px;">
+            Rappel de ton objectif
+          </h3>
+          <div id="program-goal" style="font-size:0.85rem; color:#e5e7eb;"></div>
+        </div>
+
+        <!-- Dashboard / suivi -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="stats_title">Suivi & statistiques</h2>
+
+          <form id="stats-form">
+            <div class="form-group">
+              <label for="stats-date" data-i18n="stats_date_label">Date</label>
+              <input type="date" id="stats-date" />
+            </div>
+            <div class="form-group">
+              <label for="stats-weight" data-i18n="stats_weight_label">Poids (kg)</label>
+              <input type="number" id="stats-weight" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label for="stats-note" data-i18n="stats_note_label">Note (facultatif)</label>
+              <textarea id="stats-note" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="stats_button">
+              Enregistrer dans le tableau de bord
+            </button>
+          </form>
+
+          <p id="stats-empty" class="meta-line" data-i18n="stats_empty">
+            Aucun suivi enregistré pour l’instant.
+          </p>
+
+          <h3 class="section-title" style="margin-top:10px;" data-i18n="stats_last_entries">
+            Dernières entrées
+          </h3>
+          <div id="stats-history" class="program-section"></div>
+        </div>
+      </div>
+
+      <div class="footer" data-i18n="footer_signature">
+        Created by <strong>Vincent HOHL</strong> – Founder &amp; President
+      </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

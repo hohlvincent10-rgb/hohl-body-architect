@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hohl Body Architect – Questionnaire</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <div class="logo"><span>Hohl</span> Body Architect</div>
+          <div class="tagline" id="welcome-text" data-i18n="tagline_app">
+            Ton architecte de physique personnel.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select
+            id="lang-select"
+            style="
+              background:transparent;
+              border:1px solid #4b5563;
+              border-radius:999px;
+              padding:4px 10px;
+              color:#e5e7eb;
+              font-size:0.8rem;"
+          >
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+          </select>
+
+          <button
+            id="logout-btn"
+            class="btn btn-secondary"
+            style="width:auto; padding:6px 12px;"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+
+      <h1 data-i18n="app_main_title">Questionnaire &amp; programme</h1>
+      <p class="subtitle" data-i18n="app_subtitle">
+        Réponds simplement aux questions. À la fin, ton programme complet sera généré automatiquement.
+        Ceci n’est pas un avis médical.
+      </p>
+
+      <div class="card">
+        <h2 class="section-title">Étape 1/2 – Dis-moi qui tu es</h2>
+
+        <form id="profile-form">
+          <!-- Profil de base -->
+          <div class="form-group">
+            <label for="age">Âge</label>
+            <input type="number" id="age" min="10" max="90" required />
+          </div>
+
+          <div class="form-group">
+            <label for="height">Taille (cm)</label>
+            <input type="number" id="height" min="120" max="220" required />
+          </div>
+
+          <div class="form-group">
+            <label for="weight">Poids (kg)</label>
+            <input type="number" id="weight" min="30" max="200" required />
+          </div>
+
+          <div class="form-group">
+            <label for="sex">Sexe</label>
+            <select id="sex" required>
+              <option value="male">Homme</option>
+              <option value="female">Femme</option>
+              <option value="other">Autre / Ne pas préciser</option>
+            </select>
+          </div>
+
+          <!-- Expérience & contexte -->
+          <h3 class="section-title small">Ton expérience & ton contexte</h3>
+
+          <div class="form-group">
+            <label for="level">Niveau</label>
+            <select id="level" required>
+              <option value="debutant">Débutant (0–6 mois)</option>
+              <option value="intermediaire">Intermédiaire (6 mois–2 ans)</option>
+              <option value="avance">Avancé (2+ ans)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="environment">Lieu principal d’entraînement</label>
+            <select id="environment">
+              <option value="home">Chambre / maison</option>
+              <option value="gym">Salle de sport</option>
+              <option value="outdoor">Extérieur</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="daily-time">Temps d’entraînement par séance (minutes)</label>
+            <select id="daily-time">
+              <option value="30">30 min</option>
+              <option value="45" selected>45 min</option>
+              <option value="60">60 min</option>
+              <option value="75">75 min ou plus</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="days">Jours d’entraînement / semaine</label>
+            <input type="number" id="days" min="2" max="6" required />
+          </div>
+
+          <!-- Matériel -->
+          <h3 class="section-title small">Matériel disponible</h3>
+
+          <div class="form-group">
+            <label>Matériel</label>
+            <div style="font-size:0.8rem; color:#9ca3af; margin-bottom:4px;">
+              Coche ce que tu as chez toi.
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.8rem;">
+              <label>
+                <input type="checkbox" value="haltères" class="equip-checkbox" />
+                Haltères
+              </label>
+              <label>
+                <input type="checkbox" value="élastiques" class="equip-checkbox" />
+                Élastiques
+              </label>
+              <label>
+                <input type="checkbox" value="poids_du_corps" class="equip-checkbox" />
+                Poids du corps
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dumbbell-max">Poids max de tes haltères (par haltère, en kg)</label>
+            <input
+              type="number"
+              id="dumbbell-max"
+              min="2"
+              max="60"
+              step="1"
+              placeholder="Ex : 10, 15, 20..."
+            />
+          </div>
+
+          <!-- Objectif & modèle -->
+          <h3 class="section-title small">Ton objectif</h3>
+
+          <div class="form-group">
+            <label for="goal">Objectif principal</label>
+            <select id="goal" required>
+              <option value="prise_masse">Prise de muscle</option>
+              <option value="perte_gras">Perte de gras</option>
+              <option value="recomp">Recomposition (muscle + gras)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="preferred-muscle">Zone que tu veux prioriser</label>
+            <select id="preferred-muscle">
+              <option value="none">Global / équilibré</option>
+              <option value="pecs">Pecs / haut du torse</option>
+              <option value="bras">Bras (biceps / triceps)</option>
+              <option value="jambes">Jambes / fessiers</option>
+              <option value="abdos">Abdos / gainage</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="physique-model">
+              Modèle physique (acteur, sportif, anime...) qui t’inspire
+            </label>
+            <input
+              type="text"
+              id="physique-model"
+              placeholder="Ex : Zac Efron, Goku, Cristiano Ronaldo..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="goal-description">
+              Décris simplement le résultat que tu veux (ex : “abdos visibles + pecs massifs”)
+            </label>
+            <textarea id="goal-description" rows="3"></textarea>
+          </div>
+
+          <!-- Style de vie -->
+          <h3 class="section-title small">Ton mode de vie</h3>
+
+          <div class="form-group">
+            <label>Pratiques-tu déjà un sport ?</label>
+            <select id="already-sport">
+              <option value="no">Non</option>
+              <option value="yes">Oui</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sport-type">Si oui, lequel ? (foot, basket, combat, natation…)</label>
+            <input type="text" id="sport-type" />
+          </div>
+
+          <div class="form-group">
+            <label>Sommeil moyen par nuit</label>
+            <select id="sleep">
+              <option value="5-6">5–6h</option>
+              <option value="6-7">6–7h</option>
+              <option value="7-8" selected>7–8h</option>
+              <option value="8+">8h ou plus</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Activité dans la journée</label>
+            <select id="activity">
+              <option value="assis">Plutôt assis (bureau, cours…)</option>
+              <option value="mixte">Mixte (un peu debout / un peu assis)</option>
+              <option value="actif">Très actif (beaucoup debout / marche)</option>
+            </select>
+          </div>
+
+          <!-- Nutrition -->
+          <h3 class="section-title small">Nutrition</h3>
+
+          <div class="form-group">
+            <label for="budget">Budget nourriture</label>
+            <select id="budget">
+              <option value="low">Petit budget</option>
+              <option value="medium" selected>Budget moyen</option>
+              <option value="high">Budget confortable</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Nombre de repas par jour</label>
+            <select id="meals">
+              <option value="2">2 repas</option>
+              <option value="3" selected>3 repas</option>
+              <option value="4">4 repas ou plus</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top:12px;">
+            Lancer la génération de mon programme
+          </button>
+          <div id="profile-message" class="alert"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Overlay de chargement -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="loading-box">
+        <p style="margin-bottom:6px;">Préparation de ton programme sur-mesure...</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="progress-text" style="margin-top:4px; font-size:0.85rem;">0%</div>
+      </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="questionnaire.js"></script>
+  </body>
+</html>

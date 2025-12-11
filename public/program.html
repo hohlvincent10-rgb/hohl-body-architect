@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hohl Body Architect – Ton programme</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <div class="logo"><span>Hohl</span> Body Architect</div>
+          <div class="tagline" id="welcome-text">
+            Ton programme personnalisé est prêt.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select
+            id="lang-select"
+            style="
+              background:transparent;
+              border:1px solid #4b5563;
+              border-radius:999px;
+              padding:4px 10px;
+              color:#e5e7eb;
+              font-size:0.8rem;"
+          >
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+          </select>
+
+          <button
+            id="logout-btn"
+            class="btn btn-secondary"
+            style="width:auto; padding:6px 12px;"
+          >
+            Déconnexion
+          </button>
+        </div>
+      </div>
+
+      <h1>Ton programme sur-mesure</h1>
+      <p class="subtitle">
+        Tu peux le suivre tel quel, puis revenir modifier le questionnaire à tout moment.
+      </p>
+
+      <div class="card-grid">
+        <!-- Programme -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="section-title">Programme complet</h2>
+            <a href="/questionnaire.html" style="font-size:0.8rem; color:#38bdf8;">
+              Modifier le questionnaire
+            </a>
+          </div>
+
+          <h3 class="section-title small">Résumé</h3>
+          <div id="program-meta" class="meta-line"></div>
+          <div id="program-calories" class="meta-line"></div>
+
+          <h3 class="section-title small" style="margin-top:8px;">Séances</h3>
+          <div class="program-section" id="program-training"></div>
+
+          <h3 class="section-title small" style="margin-top:8px;">Nutrition</h3>
+          <div id="program-nutrition" style="font-size:0.85rem; color:#e5e7eb;"></div>
+
+          <h3 class="section-title small" style="margin-top:8px;">Style de vie</h3>
+          <div id="program-lifestyle" style="font-size:0.85rem; color:#e5e7eb;"></div>
+
+          <h3 class="section-title small" style="margin-top:8px;">Ton objectif</h3>
+          <div id="program-goal" style="font-size:0.85rem; color:#e5e7eb;"></div>
+        </div>
+
+        <!-- Suivi -->
+        <div class="card">
+          <h2 class="section-title">Suivi & statistiques</h2>
+
+          <form id="stats-form">
+            <div class="form-group">
+              <label for="stats-date">Date</label>
+              <input type="date" id="stats-date" />
+            </div>
+            <div class="form-group">
+              <label for="stats-weight">Poids (kg)</label>
+              <input type="number" id="stats-weight" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label for="stats-note">Note (facultatif)</label>
+              <textarea id="stats-note" rows="2"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              Enregistrer dans le tableau de bord
+            </button>
+          </form>
+
+          <p id="stats-empty" class="meta-line">
+            Aucun suivi enregistré pour l’instant.
+          </p>
+
+          <h3 class="section-title" style="margin-top:10px;">Dernières entrées</h3>
+          <div id="stats-history" class="program-section"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Created by <strong>Vincent HOHL</strong> – Founder &amp; President
+      </div>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="program.js"></script>
+  </body>
+</html>
